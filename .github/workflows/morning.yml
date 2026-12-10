@@ -1,0 +1,42 @@
+name: Morning report
+
+on:
+  schedule:
+    # 02:00 UTC = 7:30 AM IST, Monday se Friday (app 8:30 par notification dikhati hai)
+    - cron: "0 2 * * 1-5"
+  workflow_dispatch:   # phone se "Run workflow" dabakar turant chalane ke liye
+
+permissions:
+  contents: write      # report ko repo mein save karne ke liye
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install yfinance feedparser anthropic pandas
+
+      - name: Make report
+        run: python morning_report.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Capital aur risk GitHub ke Settings > Variables se aate hain.
+          # Variable na bana ho to neeche wali default value chalegi.
+          CAPITAL: ${{ vars.CAPITAL || '50000' }}
+          RISK_PCT: ${{ vars.RISK_PCT || '0.5' }}
+          MAX_IDEAS: "3"
+
+      - name: Save report in repo
+        run: |
+          git config user.name "report-bot"
+          git config user.email "report-bot@users.noreply.github.com"
+          git add reports
+          git commit -m "Report $(date -u +%F)" || echo "nothing to commit"
+          git push
+          
