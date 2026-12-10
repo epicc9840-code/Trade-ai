@@ -1,0 +1,54 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack stock-ai.zip (agar upload kiya ho)
+        run: |
+          if [ -f stock-ai.zip ]; then
+            unzip -o -q stock-ai.zip
+            rm stock-ai.zip
+            git config user.name "report-bot"
+            git config user.email "report-bot@users.noreply.github.com"
+            git add -A
+            git commit -m "Add files from zip" || echo "nothing to commit"
+            git push
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      # Same signing key har build mein rahe, taaki app update ho sake
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
+      - name: Build APK
+        working-directory: android-app
+        run: gradle assembleDebug --no-daemon
+
+      - name: Publish APK in Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk stock-plan.apk
+          gh release create "apk-${{ github.run_number }}" stock-plan.apk \
+            --title "Subah ka Plan APK #${{ github.run_number }}" \
+            --notes "stock-plan.apk download karke install karo."
+            
