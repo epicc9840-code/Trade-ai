@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-11",
+ "generated_at": "2026-12-11T09:02+05:30",
+ "market_view": "",
+ "market": {
+  "Nifty 50": {
+   "date": "2026-12-10",
+   "close": 25719.45,
+   "chg_pct": -0.94
+  },
+  "Bank Nifty": {
+   "date": "2026-12-10",
+   "close": 63869.55,
+   "chg_pct": -0.66
+  },
+  "India VIX": {
+   "date": "2026-12-10",
+   "close": 14.52,
+   "chg_pct": 0.48
+  },
+  "S&P 500": {
+   "date": "2026-12-10",
+   "close": 7046.57,
+   "chg_pct": -2.91
+  },
+  "Nasdaq": {
+   "date": "2026-12-10",
+   "close": 23334.34,
+   "chg_pct": -3.03
+  },
+  "Nikkei 225": {
+   "date": "2026-12-11",
+   "close": 57888.12,
+   "chg_pct": -3.22
+  },
+  "Brent crude": {
+   "date": "2026-12-10",
+   "close": 88.4,
+   "chg_pct": -1.45
+  },
+  "USD/INR": {
+   "date": "2026-12-11",
+   "close": 92.73,
+   "chg_pct": 0.25
+  }
+ },
+ "ideas": [],
+ "error": "TypeError: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for the `Authorization` header to be explicitly omitted\""
+}
