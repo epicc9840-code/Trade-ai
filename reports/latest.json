@@ -1,47 +1,47 @@
 {
- "date": "2026-12-14",
- "generated_at": "2026-12-14T09:02+05:30",
+ "date": "2026-12-15",
+ "generated_at": "2026-12-15T09:02+05:30",
  "market_view": "",
  "market": {
   "Nifty 50": {
-   "date": "2026-12-11",
-   "close": 25921.8,
-   "chg_pct": 0.79
+   "date": "2026-12-14",
+   "close": 25931.5,
+   "chg_pct": 0.04
   },
   "Bank Nifty": {
-   "date": "2026-12-11",
-   "close": 64552.9,
-   "chg_pct": 1.07
+   "date": "2026-12-14",
+   "close": 64391.65,
+   "chg_pct": -0.25
   },
   "India VIX": {
-   "date": "2026-12-11",
-   "close": 14.85,
-   "chg_pct": 2.27
+   "date": "2026-12-14",
+   "close": 14.97,
+   "chg_pct": 0.81
   },
   "S&P 500": {
-   "date": "2026-12-11",
-   "close": 7066.17,
-   "chg_pct": 0.28
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg_pct": -1.15
   },
   "Nasdaq": {
-   "date": "2026-12-11",
-   "close": 23587.96,
-   "chg_pct": 1.09
+   "date": "2026-12-14",
+   "close": 23308.75,
+   "chg_pct": -1.18
   },
   "Nikkei 225": {
-   "date": "2026-12-14",
-   "close": 58771.65,
-   "chg_pct": 2.1
+   "date": "2026-12-15",
+   "close": 58300.68,
+   "chg_pct": -0.65
   },
   "Brent crude": {
-   "date": "2026-12-13",
-   "close": 83.71,
-   "chg_pct": -1.25
+   "date": "2026-12-14",
+   "close": 84.51,
+   "chg_pct": -0.31
   },
   "USD/INR": {
-   "date": "2026-12-14",
-   "close": 92.22,
-   "chg_pct": -0.57
+   "date": "2026-12-15",
+   "close": 91.97,
+   "chg_pct": -0.44
   }
  },
  "ideas": [],
